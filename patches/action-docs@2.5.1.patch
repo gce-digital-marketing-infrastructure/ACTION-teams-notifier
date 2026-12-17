@@ -1,0 +1,14 @@
+diff --git a/lib/action-docs.js b/lib/action-docs.js
+index 2494ad4258815dd3e0e6857df25d0f1aa8b04c71..7549b38f66f0fbafae216efc91b8a34f41f7130a 100644
+--- a/lib/action-docs.js
++++ b/lib/action-docs.js
+@@ -1,7 +1,8 @@
+ import { getLineBreak } from "./linebreak.js";
+ import { parse } from "yaml";
+ import { readFileSync } from "fs";
+-import replaceInFile from "replace-in-file";
++// replace-in-file 8+ has no default export; import its named exports.
++import * as replaceInFile from "replace-in-file";
+ import pkg from "showdown";
+ const { Converter } = pkg;
+ const converter = new Converter();
