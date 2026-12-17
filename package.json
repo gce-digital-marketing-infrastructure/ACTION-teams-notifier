@@ -31,14 +31,5 @@
   "packageManager": "pnpm@10.33.0",
   "volta": {
     "node": "24"
-  },
-  "pnpm": {
-    "overrides": {
-      "action-docs>replace-in-file": "^9.0.0",
-      "replace-in-file>glob": "^14.0.6"
-    },
-    "patchedDependencies": {
-      "action-docs@2.5.1": "patches/action-docs@2.5.1.patch"
-    }
   }
 }
