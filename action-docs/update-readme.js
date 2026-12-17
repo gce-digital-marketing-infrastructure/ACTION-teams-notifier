@@ -20,8 +20,16 @@ const projectVersion = packageJson.version;
 try {
   const data = await fs.readFile(readmeFilePath, 'utf8');
 
-  const result = data.replace(/project="[^"]*"/, `project="gce-digital-marketing-infrastructure/ACTION-${projectName}"`)
-                     .replace(/version="[^"]*"/, `version="v${projectVersion}"`);
+  // Each action-docs tag gets the reference its usage block should show: the
+  // repo itself for action.yml, or repo/<path> for a reusable workflow.
+  const result = data.replace(
+    /(<!-- action-docs-\w+ source="([^"]*)") project="[^"]*" version="[^"]*"/g,
+    (_, tag, source) => {
+      const repo = `gce-digital-marketing-infrastructure/ACTION-${projectName}`;
+      const project = source === 'action.yml' ? repo : `${repo}/${source}`;
+      return `${tag} project="${project}" version="v${projectVersion}"`;
+    }
+  );
 
   await fs.writeFile(readmeFilePath, result, 'utf8');
   console.log(`${path.basename(readmeFilePath)} has been updated`);
